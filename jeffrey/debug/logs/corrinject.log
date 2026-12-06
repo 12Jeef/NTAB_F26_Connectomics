@@ -1,0 +1,21 @@
+[corrinject] N=100 pos=177 train_pairs=354 f_edges=5236 f_density=0.529 traces=(100, 1, 7500)
+  init trace_enc: mean|h|=0.0326 std_across_neurons=0.00850 dead_frac=0.34
+  init feat_lin: mean|h|=0.0351 std_across_neurons=0.00314 dead_frac=0.36
+  init gnn: mean|h|=0.0547 std_across_neurons=0.00127 dead_frac=0.41
+  init grad norms: {'trace_encoder': '2.15e-03', 'feature_linear': '3.91e-03', 'encoder': '9.16e-03', 'predictor': '3.29e-02'}
+  init logits std over train pairs: 0.0132
+   {'ep': 0, 'loss': 0.6949, 'train_auc': 0.489, 'AP_all': 0.0251, 'AP_heldout': 0.0222, 'AUC_heldout': 0.472, 'dmAUC_heldout': 0.461, 'logit_std': 0.0009}
+   {'ep': 30, 'loss': 0.6906, 'train_auc': 0.581, 'AP_all': 0.0278, 'AP_heldout': 0.0246, 'AUC_heldout': 0.535, 'dmAUC_heldout': 0.555, 'logit_std': 0.0397}
+   {'ep': 60, 'loss': 0.6787, 'train_auc': 0.586, 'AP_all': 0.0287, 'AP_heldout': 0.025, 'AUC_heldout': 0.533, 'dmAUC_heldout': 0.552, 'logit_std': 0.2937}
+   {'ep': 90, 'loss': 0.6774, 'train_auc': 0.593, 'AP_all': 0.0299, 'AP_heldout': 0.0251, 'AUC_heldout': 0.524, 'dmAUC_heldout': 0.538, 'logit_std': 0.3471}
+   {'ep': 120, 'loss': 0.6693, 'train_auc': 0.609, 'AP_all': 0.0328, 'AP_heldout': 0.0278, 'AUC_heldout': 0.532, 'dmAUC_heldout': 0.546, 'logit_std': 0.3791}
+   {'ep': 150, 'loss': 0.657, 'train_auc': 0.644, 'AP_all': 0.0384, 'AP_heldout': 0.0356, 'AUC_heldout': 0.54, 'dmAUC_heldout': 0.547, 'logit_std': 0.5554}
+   {'ep': 180, 'loss': 0.6271, 'train_auc': 0.711, 'AP_all': 0.0404, 'AP_heldout': 0.0311, 'AUC_heldout': 0.549, 'dmAUC_heldout': 0.542, 'logit_std': 0.6987}
+   {'ep': 210, 'loss': 0.5743, 'train_auc': 0.781, 'AP_all': 0.0459, 'AP_heldout': 0.032, 'AUC_heldout': 0.559, 'dmAUC_heldout': 0.553, 'logit_std': 0.9798}
+   {'ep': 240, 'loss': 0.5373, 'train_auc': 0.822, 'AP_all': 0.045, 'AP_heldout': 0.0302, 'AUC_heldout': 0.553, 'dmAUC_heldout': 0.546, 'logit_std': 1.2742}
+   {'ep': 270, 'loss': 0.4998, 'train_auc': 0.856, 'AP_all': 0.0474, 'AP_heldout': 0.0305, 'AUC_heldout': 0.55, 'dmAUC_heldout': 0.542, 'logit_std': 1.5964}
+   {'ep': 299, 'loss': 0.4624, 'train_auc': 0.882, 'AP_all': 0.0478, 'AP_heldout': 0.0294, 'AUC_heldout': 0.537, 'dmAUC_heldout': 0.532, 'logit_std': 1.818}
+  final trace_enc: mean|h|=0.2245 std_across_neurons=0.26445 dead_frac=0.17
+  final feat_lin: mean|h|=0.4713 std_across_neurons=0.55477 dead_frac=0.16
+  final gnn: mean|h|=0.7049 std_across_neurons=0.70924 dead_frac=0.30
+  ref: distance AP_heldout=0.1015 prevalence=0.0226  time=431s
