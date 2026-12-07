@@ -26,7 +26,7 @@ C = np.corrcoef(X.T); np.fill_diagonal(C, 0)
 Cabs = np.abs(C)
 
 # sparse functional graph: symmetric top-k by |corr|
-K = 15
+K = int(__import__('os').environ.get('K', 15))
 nbr = np.argsort(-Cabs, 1)[:, :K]
 G = np.zeros((N, N), bool); G[np.repeat(np.arange(N), K), nbr.ravel()] = True; G |= G.T
 Gw = np.where(G, Cabs, 0.0)
@@ -42,8 +42,9 @@ feat_list = []
 if "dist" in VAR:
     dz = (D[pi, pj] - D.mean()) / D.std()
     feat_list += [dz, dz ** 2]
+Cfeat = np.where(G, C, 0.0) if "sparsecorr" in VAR else C
 if "corr" in VAR:
-    cz = C[pi, pj] / C.std()
+    cz = Cfeat[pi, pj] / Cfeat[pi, pj].std()
     feat_list += [np.abs(cz), cz, G[pi, pj].astype(np.float32)]
 if "cls" in VAR:
     feat_list += [exc[pi], exc[pj], exc[pi] * exc[pj]]

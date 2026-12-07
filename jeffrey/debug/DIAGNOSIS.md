@@ -136,7 +136,8 @@ With only ~70 held-out positives, differences under ~0.03 are noise.
 
 > **Status: applied** to `official.ipynb` by `debug/patch_notebook.py`. The notebook has not been run; the new cell code was only smoke-tested on a 60-neuron slice. Differences from the plan below:
 > * The trace encoder splits each trace into a **signal** (the mean of the whole trace, one number, z-scored across neurons) and a **residual** (trace − signal, divided by one global std). The residual goes through a 3-layer strided 1D CNN with masked mean+max pooling. This replaces "Phase A: drop the encoder".
-> * Graph density is reduced with **`TOPK_FUNCTIONAL = 8`** (union kNN, about 1% density at N = 1000). **`FUNCTIONAL_MUTUAL_KNN = True`** gives a sparser mutual-kNN graph.
+> * Graph density is reduced with **`TOPK_FUNCTIONAL = 8`** (union kNN: 10,962 edges, 1.1% density, mean degree 11). **`FUNCTIONAL_MUTUAL_KNN = True`** gives a mutual-kNN graph (5,038 edges, 0.5%).
+> * **Single top-k filter** (`debug/patch_notebook_knn.py`). Section 4 builds (1) `corr_ids` / `corr_matrix`, the full unfiltered correlation lookup, and (2) `functional_df = knn_graph(...)`, the only top-k filter. `build_dataset` uses `functional_df` as-is. The full lookup is kept for the `|corr|` / `corr` pair features, because restricting them to graph edges dropped AP 0.30 → 0.24 and dmAUC 0.66 → 0.60 (tested at k = 8 and 15). For MICrONS, `build_global_correlations` saves `cache/functional/corr_matrix.npy` + `corr_ids.npy`, which needs one run with `FUNCTIONAL_REGEN = True`.
 > * `USE_STRENGTH` and `MATCH_POSNEG` were removed (binary labels, class-weighted loss).
 > * Synth paths now go through `SYNTH_DIR` so the coupling = 0 control is a one-line switch.
 > * The MICrONS kNN builders (`raghav_knn_edges`, `build_global_knn`) now rank partners by |corr|. A cached real-data `functional.parquet` built with the old positive-only ranking needs `FUNCTIONAL_REGEN = True` once.
